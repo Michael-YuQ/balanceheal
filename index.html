@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>BalanceHeal — Active Kneeling Chair | Team Vital Balance</title>
+  <meta name="description" content="An adult-size kneeling chair with folding supports, a self-balancing base and four pressure sensors. A Conrad Challenge project by Team Vital Balance.">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/img/hero-studio.jpg" as="image">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./main.js"></script>
+</head>
+<body>
+  <a href="#overview" class="skip" data-text="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#overview">
+        <img src="./assets/mark.svg" alt="" width="31" height="32">
+        <span>BalanceHeal<small>Team Vital Balance</small></span>
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#overview">Overview</a><a href="#hardware">How It Works</a>
+        <a href="#sensor">Sensor Lab</a><a href="#safety">Safety &amp; Build</a>
+        <a href="#business">Business</a><a href="#team">Team</a>
+      </nav>
+      <div class="utilities">
+        <div class="languages" role="group" aria-label="Language">
+          <button data-lang="en" lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span>
+          <button data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+        </div>
+        <a class="button compact" href="#sensor" data-text="tryDemo">Try Sensor Demo</a>
+        <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" id="overview" aria-labelledby="headline">
+      <p class="eyebrow" data-text="event">CONRAD CHALLENGE 2026–2027 · HEALTH &amp; NUTRITION · TEAM VITAL BALANCE</p>
+      <h1 id="headline"><span>The Active Kneeling Chair</span> <span>That Trains Your Core <em>While You Sit.</em></span></h1>
+      <p class="deck" data-text="pitch">BalanceHeal fuses a 120°–135° birch kneeling chair onto a 10-inch self-balancing chassis. Lock the 6-point 3D-printed legs for rock-solid typing, fold them ±68° for active micro-balance, and get real-time 25 Hz 4-channel posture alerts.</p>
+      <div class="hero-actions">
+        <a href="#sensor" class="button" data-text="demo">Explore Live Sensor Demo</a>
+        <button class="link film-link" data-film="0"><span data-text="watch">Watch 4-Min Pitch Film</span> <span class="chevron" aria-hidden="true">›</span></button>
+      </div>
+      <p class="caption" data-text="notice">Student wellness prototype. Core training is a design goal. No medical diagnosis or treatment.</p>
+      <figure class="showcase">
+        <button class="hero-image zoom" id="hero-view" data-zoom="hero-studio">
+          <img id="hero-img" alt="Studio concept of the kneeling chair in use" fetchpriority="high" src="./assets/img/hero-studio.jpg" width="1344" height="756">
+          <svg class="leader-lines" aria-hidden="true" viewBox="0 0 1080 432" fill="none">
+            <path d="M267 133H416L553 222 M807 124H742L614 173 M267 301H389L507 375 M807 297H724L606 368"/>
+            <g><circle cx="553" cy="222" r="3.5"/><circle cx="614" cy="173" r="3.5"/><circle cx="507" cy="375" r="3.5"/><circle cx="606" cy="368" r="3.5"/></g>
+          </svg>
+          <span class="annotation a1"><b>120°–135°</b><span></span></span>
+          <span class="annotation a2"><b>25 Hz</b><span></span></span>
+          <span class="annotation a3"><b>±68°</b><span></span></span>
+          <span class="annotation a4"><b>10″</b><span></span></span>
+        </button>
+        <figcaption><div class="segments hero-switch" role="group"></div></figcaption>
+      </figure>
+      <div class="summary grid3"></div>
+    </section>
+
+    <section class="section silver highlights" id="highlights" aria-labelledby="why">
+      <div class="wrap"><h2 id="why" data-text="why"></h2></div>
+      <div id="slides" tabindex="0" role="region"></div>
+      <div class="controls">
+        <button class="round" id="prev-slide"></button>
+        <div class="dots" role="group"></div>
+        <button class="round" id="toggle-slides"></button>
+        <button class="round" id="next-slide"></button>
+      </div>
+    </section>
+
+    <section id="problem" class="section wrap" aria-labelledby="problem-title">
+      <p class="kicker" data-text="problemLabel"></p>
+      <h2 id="problem-title"></h2>
+      <div class="stats grid3"></div>
+      <p id="research" class="note"></p>
+      <div id="workflow">
+        <h3 data-text="workflow"></h3>
+        <ol class="grid3 steps"></ol>
+      </div>
+    </section>
+
+    <section id="hardware" class="section dark" aria-labelledby="design-title">
+      <div class="wrap">
+        <p class="kicker" data-text="engineering"></p>
+        <h2 id="design-title"></h2>
+        <div class="segments models" role="group"></div>
+        <div class="cad-panel">
+          <div class="cad-copy" aria-live="polite"></div>
+          <button class="zoom cad-photo" data-zoom="cad-deployed">
+            <img src="./assets/img/cad-deployed.jpg" alt="" width="1600" height="1200">
+          </button>
+        </div>
+        <div class="bento" id="safety"></div>
+        <section id="film" aria-labelledby="cinema-title">
+          <p class="kicker" data-text="cinema"></p>
+          <h2 id="cinema-title" data-text="film"></h2>
+          <button class="poster" data-film="0">
+            <img src="./assets/img/film-poster.jpg" width="1600" height="900" alt="">
+            <span class="play-disc"></span>
+          </button>
+          <div class="chapters" id="film-chapters"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="sensor" class="section silver" aria-labelledby="lab-title">
+      <div class="wrap">
+        <p class="kicker" data-text="lab"></p>
+        <h2 id="lab-title"></h2>
+        <p class="section-sub" data-text="labIntro"></p>
+        <div class="segments presets" role="group"></div>
+        <div class="console" data-status="PASS">
+          <div class="console-head">
+            <div class="readout-heading"><span id="status" role="status">PASS</span><strong id="symmetry"></strong> <span data-text="symmetryLabel"></span></div>
+            <div class="live-controls">
+              <span id="source"></span>
+              <button class="round" id="sound" aria-pressed="false"></button>
+              <button class="round" id="toggle-chart"></button>
+            </div>
+          </div>
+          <div class="telemetry">
+            <div class="chart">
+              <div class="channels"></div>
+              <div class="scope">
+                <canvas id="traces" width="700" height="310"></canvas>
+                <div class="time-axis"><span>−6 s</span><span>−4 s</span><span>−2 s</span><span data-text="now"></span></div>
+              </div>
+            </div>
+            <div class="map">
+              <svg viewBox="0 0 320 294" id="chair-map" role="group">
+                <defs>
+                  <linearGradient id="pad" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9ebee"/></linearGradient>
+                  <linearGradient id="frame" x2=".75" y2="1"><stop stop-color="#d7d9dc"/><stop offset="1" stop-color="#a8adb2"/></linearGradient>
+                  <g id="wheel">
+                    <ellipse rx="16" ry="23" fill="#7c8087"/>
+                    <ellipse rx="13" ry="21" cx="7" fill="#34373d"/>
+                    <ellipse rx="8" ry="13" cx="8" fill="#c5c9cd"/>
+                    <ellipse rx="4" ry="7" cx="8" fill="#777d83"/>
+                  </g>
+                </defs>
+                <g stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M74 215 209 255M129 190 248 216" stroke="#edeff2" stroke-width="6"/>
+                  <use href="#wheel" x="101" y="212"/>
+                  <path d="m85 195 41-20 119 32-38 32-122-33Z" fill="#a9aeb4" stroke="#92979d"/>
+                  <path d="m85 195 41-22 119 33-40 24Z" fill="#eef0f2" stroke="#acb1b7"/>
+                  <path d="m125 202-26 17-1 12m70-17-24 22v11m78-24 37 12v7" stroke="#747a81" stroke-width="7" fill="none"/>
+                  <path d="m91 232 15 4m29 11 18 5m99-12 14 4" stroke="#34373d" stroke-width="6"/>
+                  <use href="#wheel" x="213" y="236"/>
+                  <g stroke="url(#frame)" stroke-width="11" fill="none">
+                    <path d="M148 107 135 156Q130 179 114 184L78 195Q61 198 60 183L61 157M154 120 117 187 203 209 245 134"/>
+                    <path d="M199 48 192 109M245 58 238 123M213 139 145 212Q133 224 127 214L124 180M118 191 180 207Q205 215 214 199L244 133"/>
+                  </g>
+                  <g stroke="#92989e" stroke-width="1.4" fill="#c4c8cd">
+                    <path d="m161 34 8-9 94 20-5 44-9 6-92-19Z"/>
+                    <path d="m162 31 90 21q4 1 3 7l-4 32q-1 6-8 4l-83-21q-5-1-4-8l3-32Z" fill="url(#pad)"/>
+                    <path d="m112 115 65-21 82 25-1 12q0 5-5 8l-53 19q-6 2-12 0l-70-22q-7-2-7-9Z"/>
+                    <path d="m116 113 54-19q5-2 12 0l73 20q9 3 1 9l-52 20q-7 3-15 0l-74-23q-8-3 1-7Z" fill="url(#pad)"/>
+                    <path d="m39 137 50-2 17 24-7 10-48-11Z"/>
+                    <path d="m40 133 17-9 38 10q6 2 8 9l4 15q1 4-6 4l-43-12-18-11Z" fill="url(#pad)"/>
+                    <path d="m100 155 51 2 15 21-9 10-44-13Z"/>
+                    <path d="m102 151 16-10 38 12q5 1 7 8l5 15q1 6-6 5l-42-13-18-12Z" fill="url(#pad)"/>
+                  </g>
+                </g>
+                <g id="locations"></g>
+              </svg>
+              <p id="pad-info"></p>
+            </div>
+          </div>
+          <div class="response">
+            <div id="coach" aria-live="polite"></div>
+            <button id="connect" class="link"></button>
+          </div>
+          <p id="serial-message" role="status" hidden></p>
+          <details class="rule"><summary data-text="rule"></summary><p data-text="ruleDetail"></p></details>
+        </div>
+        <div class="lab-gallery grid3"></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="section" id="build" aria-labelledby="build-title">
+        <p class="kicker" data-text="validation"></p>
+        <h2 id="build-title"></h2>
+        <ol class="iterations grid4"></ol>
+        <div class="boundaries"></div>
+      </section>
+      <section id="business" class="section" aria-labelledby="business-title">
+        <p class="kicker" data-text="business"></p>
+        <h2 id="business-title"></h2>
+        <p class="section-sub" data-text="businessIntro"></p>
+        <div class="prices grid3"></div>
+        <p class="note" data-text="marginNote"></p>
+        <h3 data-text="compare"></h3>
+        <table class="comparison"></table>
+        <p class="note" data-text="assumptions"></p>
+        <h3 data-text="next"></h3>
+        <ol class="roadmap grid4"></ol>
+      </section>
+    </div>
+    <section class="section silver" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <p class="kicker" data-text="story"></p>
+        <h2 id="team-title">Team Vital Balance</h2>
+        <p class="mission" data-text="mission"></p>
+        <div class="team-photos"></div>
+        <ul class="members"></ul>
+        <section id="references" aria-labelledby="references-title">
+          <h3 id="references-title" data-text="references"></h3>
+          <div id="sources"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="silver">
+    <div class="wrap">
+      <p data-text="medical"></p><p data-text="privacy"></p>
+      <div class="signoff"><span>Team Vital Balance · Conrad Challenge 2026–2027</span><a href="#overview" data-text="back"></a></div>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-body">
+      <button class="round close" autofocus></button>
+      <div id="viewer-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
