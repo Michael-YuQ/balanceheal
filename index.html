@@ -39,13 +39,14 @@
   <main>
     <section class="hero wrap" id="overview" aria-labelledby="headline">
       <p class="eyebrow" data-text="event">CONRAD CHALLENGE 2026–2027 · HEALTH &amp; NUTRITION · TEAM VITAL BALANCE</p>
-      <h1 id="headline"><span>The Active Kneeling Chair</span> <span>That Trains Your Core <em>While You Sit.</em></span></h1>
-      <p class="deck" data-text="pitch">BalanceHeal fuses a 120°–135° birch kneeling chair onto a 10-inch self-balancing chassis. Lock the 6-point 3D-printed legs for rock-solid typing, fold them ±68° for active micro-balance, and get real-time 25 Hz 4-channel posture alerts.</p>
+      <h1 id="headline"><span>The Active Kneeling Chair</span> <span>That Gets Your Core Moving <em>While You Sit.</em></span></h1>
+      <p class="deck" data-text="pitch">BalanceHeal fuses a 120°–135° birch kneeling chair onto a 10-inch self-balancing chassis. Lock the 6-point 3D-printed legs for rock-solid typing, fold each support 68° upward flush against the chassis for supervised active micro-balance, and get real-time 25 Hz 4-channel posture alerts.</p>
       <div class="hero-actions">
         <a href="#sensor" class="button" data-text="demo">Explore Live Sensor Demo</a>
         <button class="link film-link" data-film="0"><span data-text="watch">Watch 4-Min Pitch Film</span> <span class="chevron" aria-hidden="true">›</span></button>
       </div>
-      <p class="caption" data-text="notice">Student wellness prototype. Core training is a design goal. No medical diagnosis or treatment.</p>
+      <p class="caption" data-text="notice">Student prototype for everyday wellness. Core training is a design goal. This is not a medical device.</p>
+      <p class="proof-bar"><span data-text="proofBar"></span> <a class="link" href="#build" data-text="seeBuild"></a></p>
       <figure class="showcase">
         <button class="hero-image zoom" id="hero-view" data-zoom="hero-studio">
           <img id="hero-img" alt="Studio concept of the kneeling chair in use" fetchpriority="high" src="./assets/img/hero-studio.jpg" width="1344" height="756">
@@ -55,7 +56,7 @@
           </svg>
           <span class="annotation a1"><b>120°–135°</b><span></span></span>
           <span class="annotation a2"><b>25 Hz</b><span></span></span>
-          <span class="annotation a3"><b>±68°</b><span></span></span>
+          <span class="annotation a3"><b>68°</b><span></span></span>
           <span class="annotation a4"><b>10″</b><span></span></span>
         </button>
         <figcaption><div class="segments hero-switch" role="group"></div></figcaption>
@@ -130,6 +131,7 @@
               <div class="scope">
                 <canvas id="traces" width="700" height="310"></canvas>
                 <div class="time-axis"><span>−6 s</span><span>−4 s</span><span>−2 s</span><span data-text="now"></span></div>
+                <p class="threshold-legend" data-text="thresholdLegend"></p>
               </div>
             </div>
             <div class="map">
@@ -172,9 +174,17 @@
               <p id="pad-info"></p>
             </div>
           </div>
+          <div class="session-summary" id="session-summary" aria-live="polite"></div>
           <div class="response">
             <div id="coach" aria-live="polite"></div>
-            <button id="connect" class="link"></button>
+            <div class="console-actions">
+              <button id="export-csv" class="link" type="button" data-text="exportCsv"></button>
+              <span class="action-sep" aria-hidden="true">·</span>
+              <span class="serial-wrap">
+                <button id="connect" class="link" type="button"></button>
+                <small id="serial-hint" data-text="serialHint"></small>
+              </span>
+            </div>
           </div>
           <p id="serial-message" role="status" hidden></p>
           <details class="rule"><summary data-text="rule"></summary><p data-text="ruleDetail"></p></details>
@@ -208,6 +218,7 @@
         <p class="kicker" data-text="story"></p>
         <h2 id="team-title">Team Vital Balance</h2>
         <p class="mission" data-text="mission"></p>
+        <p class="team-advisor" data-text="advisor"></p>
         <div class="team-photos"></div>
         <ul class="members"></ul>
         <section id="references" aria-labelledby="references-title">

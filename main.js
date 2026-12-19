@@ -89,9 +89,9 @@
   }
   function drawHighlights() {
     label(track,t.why);
-    fill("#slides",list(t.highlights,([title,copy,category],i)=>`
+    fill("#slides",list(t.highlights,([title,copy,category,proof],i)=>`
       <article class="slide slide-${i}" aria-label="${t.slide} ${i+1} / 4">
-        <div class="slide-copy"><span>${twoDigits(i+1)} &nbsp; / &nbsp; ${category}</span><h3>${title}</h3><p>${copy}</p></div>
+        <div class="slide-copy"><span>${twoDigits(i+1)} &nbsp; / &nbsp; ${category}</span><h3>${title}</h3><p>${copy}</p>${proof?`<small class="slide-proof">${proof}</small>`:""}</div>
         <img src="${path(photos.highlights[i])}" alt="${t.alt[photos.highlights[i]]}" decoding="async">
       </article>`));
     fill(".dots",list(t.highlights,([title],i)=>`<button data-to="${i}" aria-label="${title}"><span></span></button>`));
@@ -205,7 +205,10 @@
     fill(".summary",list(t.summary,pair));
     drawHighlights();
     fill("#problem-title",split(t.problem));
-    fill(".stats", list(t.stats,([value,copy,id])=>`<div><strong>${value}</strong><p>${copy} <sup><a href="#ref-${id}" aria-label="${t.references} ${id}">${id}</a></sup></p></div>`));
+    fill(".stats", list(t.stats,([value,copy,ids])=>{
+      const refs=(Array.isArray(ids)?ids:[ids]).map(id=>`<a href="#ref-${id}" aria-label="${t.references} ${id}">${id}</a>`).join(", ");
+      return `<div><strong>${value}</strong><p>${copy} <sup>${refs}</sup></p></div>`;
+    }));
     $("#research").textContent=t.research;
     fill(".steps",list(t.steps,([head,copy],i)=>`<li><div>${icon(["lock","balance","wave"][i])}<span>${twoDigits(i+1)}</span></div><h4>${head}</h4><p>${copy}</p></li>`));
     fill("#design-title",split(t.design));
@@ -227,7 +230,7 @@
     fill(".prices",list(t.prices,([name,description,...features],i)=>`
       <article class="price-card"><div class="sku">${icon(["chip","chair","wave"][i])} ${t.pricingLabels[i]}</div>
       <h3>${name}</h3><strong>$${prices[i]}${i===2?`<small> ${t.unit}</small>`:""}</strong><p>${description}</p>
-      <ul>${list(features,(feature,n)=>`<li>${icon("check")}<span>${feature}${i===1&&n===1?" $"+bom.prototype+" → $"+bom.projected:""}${i===1&&n===2?" ≈ "+margin+"%":""}</span></li>`)}</ul></article>`));
+      <ul>${list(features,feature=>`<li>${icon("check")}<span>${feature}</span></li>`)}</ul></article>`));
     const [columns,...rows]=t.comparisons;
     fill(".comparison",`<thead><tr>${list(columns,head=>`<th scope="col">${head}</th>`)}</tr></thead>
       <tbody>${list(rows,([name,...values])=>`<tr><th scope="row">${name}</th>
@@ -249,6 +252,33 @@
   let hardware=null, busy=false, audio=null, serialNote="", lastTone=-Infinity;
   const coords=[[206,62,134,44],[181,119,267,101],[77,143,33,97],[139,162,56,200]];
   const inks=["#274a6c","#0071e3","#3d5261","#568ac1"];
+  const dashes=[[],[8,4],[4,3],[8,3,2,3]];
+  const sessionStats={log:[],total:0,pass:0,alerts:0,symSum:0,symCount:0,lastStatus:""};
+  function resetSession() {
+    sessionStats.log=[];sessionStats.total=0;sessionStats.pass=0;sessionStats.alerts=0;
+    sessionStats.symSum=0;sessionStats.symCount=0;sessionStats.lastStatus="";
+  }
+  function recordSession(values,status,symmetry) {
+    if(!values) return;
+    sessionStats.total++;
+    if(status==="PASS") sessionStats.pass++;
+    if(status==="ALERT"&&sessionStats.lastStatus!=="ALERT") sessionStats.alerts++;
+    sessionStats.lastStatus=status;
+    if(symmetry!==null&&Number.isFinite(symmetry)){sessionStats.symSum+=symmetry;sessionStats.symCount++;}
+    const mode=hardware?"esp32-c3":lab.presets[state.preset].id;
+    sessionStats.log.push([new Date().toISOString(),hardware?"live":"simulation",mode,...values.map(v=>Math.round(v)),symmetry===null?"":Math.round(symmetry),status]);
+    if(sessionStats.log.length>1500) sessionStats.log.shift();
+  }
+  function renderSessionSummary() {
+    const el=$("#session-summary");
+    if(!el) return;
+    const rate=hardware?.rate||sampleRate;
+    const secs=Math.floor(sessionStats.total/rate);
+    const passPct=sessionStats.total?Math.round(sessionStats.pass/sessionStats.total*100)+"%":"—";
+    const meanSym=sessionStats.symCount?Math.round(sessionStats.symSum/sessionStats.symCount)+"%":"—";
+    const vals=[timestamp(secs),passPct,String(sessionStats.alerts),meanSym];
+    fill("#session-summary",list(t.summaryLabels,(lbl,i)=>`<div><span>${lbl}</span><strong>${vals[i]}</strong></div>`));
+  }
   function sample(tick) {
     const profile=lab.presets[state.preset];
     const s=tick/sampleRate;
@@ -327,7 +357,19 @@
         ctx.lineTo(x,y(row[i]));
       });
       ctx.strokeStyle=ink;ctx.lineJoin="round";ctx.lineWidth=state.selected===i?2.8:2;
+      ctx.setLineDash(dashes[i]);
       ctx.stroke();
+      ctx.setLineDash([]);
+      if(i===0) {
+        const threshY=Math.max(4,Math.min(lane-4,y(lab.backMin)));
+        ctx.save();
+        ctx.strokeStyle="#c85a32";ctx.globalAlpha=.85;ctx.lineWidth=1.2;ctx.setLineDash([5,4]);
+        ctx.beginPath();ctx.moveTo(0,threshY);ctx.lineTo(w-4,threshY);ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle="#c85a32";ctx.font="500 10px Inter, sans-serif";
+        ctx.fillText(lab.backMin+" gf",6,threshY<14?threshY+11:threshY-4);
+        ctx.restore();
+      }
       ctx.beginPath();ctx.arc(end,y(values[i]),3.5,0,Math.PI*2);ctx.fillStyle=ink;ctx.fill();
       ctx.restore();
     });
@@ -353,6 +395,7 @@
       const radius=row?Math.min(17,6+row[i]*.007):6;
       $$("#locations .halo")[i].setAttribute("r",radius);
     });
+    renderSessionSummary();
     drawGraph();
   }
   function selectPad(index) {
@@ -380,7 +423,9 @@
   function setPreset(index) {
     if(hardware)return;
     state.preset=index; state.tick=0;
+    resetSession();
     state.samples=Array.from({length:sampleCount},(_,i)=>sample(i-sampleCount+1));
+    state.samples.forEach(vals=>{const [st,,sy]=classify(vals);recordSession(vals,st,sy);});
     if(state.selected!==-1) selectPad(state.selected);
     display(true);refreshLabControls();
   }
@@ -426,6 +471,8 @@
   function pushSample(values) {
     state.samples.push(values);
     if(state.samples.length>sampleCount)state.samples.shift();
+    const [st,,sy]=classify(values);
+    recordSession(values,st,sy);
   }
   let lastSample=0;
   new IntersectionObserver(([entry])=>{
@@ -490,6 +537,16 @@
       }
     }
   }
+  $("#export-csv").onclick=()=>{
+    const header="timestamp,source,mode,ch1_backrest_gf,ch2_seat_gf,ch3_left_knee_gf,ch4_right_knee_gf,knee_symmetry_pct,status";
+    const body=sessionStats.log.map(row=>row.join(",")).join("\n");
+    const blob=new Blob([header+"\n"+body+"\n"],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;link.download="balanceheal-session.csv";
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
   $("#connect").onclick=async()=>{
     if(busy)return;
     if(hardware) {
@@ -506,6 +563,7 @@
       port=await navigator.serial.requestPort();
       await port.open({baudRate:115200});
       hardware={port,rate:sampleRate,last:performance.now()};
+      resetSession();
       state.samples=[];state.paused=false;serialNote="opened";display(true);
       readPort(hardware);
     } catch(error) {
