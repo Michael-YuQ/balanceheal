@@ -14,12 +14,13 @@ const BALANCE = {
   },
   bom: {prototype:165, batch:1000, projected:120, price:299, kit:49, subscription:4.99},
   photos: {
-    hero: ["hero-studio", "real-prototype-full"],
+    hero: ["real-prototype-full", "hero-studio", "innovation-blueprint"],
     highlights: ["hero-studio", "footrest-macro", "lab-4ch-wiring", "real-prototype-full"],
     cad: ["cad-deployed", "cad-stowed", "cad-exploded", "lab-footrest-deployed"],
     film: ["hero-studio", "lab-waveform-test", "cad-exploded", "team-soldering"],
     lab: ["lab-waveform-test", "lab-bench-pass", "lab-kneeling-posture"],
-    team: ["team-frame-build", "team-soldering"]
+    team: ["team-group", "team-frame-build", "team-soldering"],
+    members: ["member-ethan", "member-siyuan", "member-zhanquan", "member-bella", "member-xinyi"]
   },
   chapters: [0, 38, 125, 175],
   links: [
@@ -40,18 +41,19 @@ const BALANCE = {
     nav:["Overview","How It Works","Sensor Lab","Safety & Build","Business","Team"],
     skip:"Skip to content", menu:"Navigation", lang:"Language", tryDemo:"Try Sensor Demo",
     event:"CONRAD CHALLENGE 2026–2027 · HEALTH & NUTRITION · TEAM VITAL BALANCE",
-    headline:"<span>The Active Kneeling Chair</span> <span>That Gets Your Core Moving <em>While You Sit.</em></span>",
-    pitch:"BalanceHeal fuses a 120°–135° birch kneeling chair onto a 10-inch self-balancing chassis. Lock the 6-point 3D-printed legs for rock-solid typing, fold each support 68° upward flush against the chassis for supervised active micro-balance, and get real-time 25 Hz 4-channel posture alerts.",
-    demo:"Explore Live Sensor Demo", watch:"Watch 4-Min Pitch Film",
-    notice:"Student prototype for everyday wellness. Core training is a design goal. This is not a medical device.",
-    proofBar:"Built & bench-tested Dec 6, 2026 · 1:1 adult prototype · 4 pads at 25 Hz · 9-part glue-free lock · 120°–135° hip angle.",
+    tested:"1:1 PROTOTYPE BENCH-TESTED DEC 6, 2026", material:"Birch frame · Dual-mode seating",
+    headline:"<span>A kneeling chair</span> <em>built for balance.</em>",
+    pitch:"Four feet and two wheels steady the chair for typing. The feet fold up 68° for supervised balance trials. Four pads check posture 25 times a second.",
+    demo:"Explore Live Sensor Demo", watch:"View 4-Min Film Storyboard", downloadRefs:"Download References (PDF) ›",
+    notice:"Student wellness prototype. Core benefits remain unverified. This is not a medical device.",
+    proofBar:"Bench-tested with one adult for fit, lock stability and live alerts.",
     seeBuild:"See 1:1 build ›",
     annotations:["Open hip angle","4 pressure sensors","Upward fold angle","Self-balancing base"],
-    heroGroup:"Product view", hero:["Concept Render","Real 1:1 Build · Dec 6"],
+    heroGroup:"Product view", hero:["Real 1:1 Build · Dec 6","Concept Render (CAD-Based)","Innovation Image"],
     summary:[
       ["Who It's For","Office workers, engineers and students who sit for 8–10 hours a day, plus workplace wellness teams and physical therapy studios."],
-      ["What Problem It Solves","A backrest holds you up, but gives you little reason to move. Stretching at a shared desk feels awkward, and workouts take time."],
-      ["What We Actually Built","An adult-size birch chair on a 10-inch base, a nine-part snap-fit lock and four FSR402B pads. The ESP32-C3 bench test showed PASS."]
+      ["Why Move at Work?","A backrest holds you up, but gives you little reason to move. Stretching at a shared desk feels awkward, and workouts take time."],
+      ["What We Built","A full-size birch chair on a 10-inch base. We fitted a nine-part lock and tested all four pressure pads in the workshop."]
     ],
     why:"Why BalanceHeal",
     highlights:[
@@ -77,7 +79,7 @@ const BALANCE = {
     engineering:"How it works", design:["Six points for desk work.","Two wheels for balance breaks."],
     cadGroup:"Compare the base and prototype",
     models:[
-      ["Work Lock (6-Point CAD)","386 × 374 mm","Six contacts on the floor","The front and rear locks brace the two wheels against rocking while you type. Why a motorized base? Only a powered inverted-pendulum platform can lock rigid for desk work, tune sensitivity in firmware across body weights, and log tilt alongside the four-channel pressure stream."],
+      ["Work Lock (6-Point CAD)","386 × 374 mm","Six contacts on the floor","In Work Lock Mode, the powered base holds both wheels at zero speed, while the four folding supports brace the chassis against tilt and wobble. Why a powered base? The four supports lock the chair for desk work, while the powered base tunes balance assist in firmware across body weights and, in the planned wireless PCB, logs tilt alongside the four-channel pressure stream."],
       ["Active Balance (68° Folded)","68°","Two wheels in contact","Front supports fold 68° upward and rear supports fold 68° upward the opposite way until flush against the 10-inch chassis for supervised micro-balance breaks."],
       ["DFAM Exploded (9 Parts)","19 → 9","Fewer printed parts","We redesigned the folding lock for additive manufacturing. Snap-fit parts measure at most 113.5 mm each and fit a desktop printer."],
       ["Real 1:1 Build","1:1","From CAD to the workshop","The white printed supports are mounted on the adult-size chassis. This photograph shows the front pair deployed during assembly."]
@@ -89,6 +91,9 @@ const BALANCE = {
       ["What we took out","Heat, massage and blood oxygen sensing added wiring across moving joints. We removed all three so we could test the lock and pressure feedback first."]
     ],
     cinema:"Pitch film · 4:00", film:"See the chair we built.", preview:"4-minute pitch · Storyboard preview",
+    blueprintKicker:"Innovation Image",
+    blueprintTitle:["Inside the chair.","What we tested."],
+    blueprintCaption:"Open the image to inspect the six-point lock, four pressure pads and the limits of our bench test. Choose 100% to read the fine print.",
     chapters:[
       ["Problem & Reveal","Long study sessions left us sitting still. We joined a birch kneeling frame to a self-balancing base to fit short movement breaks into the same space."],
       ["Dual-Mode & 25 Hz Lab","Four supports lock the base for work. Fold them up for balance practice. On the bench, we followed contact at the backrest, seat and both knees."],
@@ -145,7 +150,7 @@ const BALANCE = {
       ["Posture Analytics Plus & B2B","Optional reports and guided core sessions for individual users and teams.","Monthly posture trends","Guided 5–10 min balance routines","Workplace & clinic bundles: from $249/seat (20+ units)"]
     ],
     unit:"/ mo", pricingLabels:["Retrofit","Flagship","Subscription"],
-    marginNote:"Hand-built prototype parts cost about $165. At 1,000 units with an integrated wireless PCB, batch lock parts and basic onboarding gear, projected BOM is $120. That leaves $179 per $299 chair (59.9% materials margin), or roughly $139 (45–48% contribution) after ~$40 assembly, freight and support. Across ~$60,000 in Year-1 seed development ($25,000) plus preorder-funded tooling and UL/CE certification (~$35,000), break-even is roughly 430 chairs. All prices are USD targets.",
+    marginNote:"Hand-built prototype parts cost about $165. At 1,000 units with an integrated wireless PCB, batch lock parts and basic onboarding gear, projected BOM is $120. That leaves $179 per $299 chair (59.9% materials margin), or roughly $139 (45–48% contribution) after ~$40 assembly, freight and support. Across ~$60,000 in Year-1 seed development ($25,000) plus preorder-funded tooling and UL/CE certification (~$35,000), break-even is roughly 430 chairs. At the $249 B2B starting price (20+ seats), the same $120 BOM and ~$40 fulfillment leave ~$89 contribution per seat (36%). All prices are USD targets.",
     compare:"How the solutions compare",
     comparisons:[
       ["Solution","Price","Support","Lock / Balance","Pressure alerts"],
@@ -156,7 +161,7 @@ const BALANCE = {
       ["Posture Wearable (e.g., Upright GO)","~$80","Adhesive upper-back tag","No / No","1-point wearable"],
       ["BalanceHeal","$299 / $49 Kit","Knees, seat and back","6-pt lock / 68° active","4 pads · 25 Hz"]
     ],
-    assumptions:"Illustrative categories and target prices. The retrofit kit adds sensing only. TAM: $12.4B global ergonomic chair market (Grand View Research, 2026); SAM: ~$248M (est. 2% active/kneeling smart-posture segment); Year-3 SOM: ~$0.52M (1,100 chairs, 3,000 kits, 800 subscribers).",
+    assumptions:"Illustrative categories and target prices. The retrofit kit adds sensing only. TAM: $12.4B global ergonomic chair market (Grand View Research, 2026); SAM: ~$248M (est. 2% active/kneeling smart-posture segment, a planning assumption); Year-3 SOM: ~$0.52M (1,100 chairs, 3,000 kits, 800 subscribers).",
     next:"Development and funding plan",
     roadmap:[
       ["Custom wireless PCB · Q1 2027","Combine the battery, BMS, tilt cut-off and sensor electronics to simplify assembly."],
@@ -177,15 +182,15 @@ const BALANCE = {
     refs:[
       ["Low back pain global burden (WHO / GBD 2021)","WHO, Low back pain (2023), and Ferreira et al., The Lancet Rheumatology (2023), GBD 2021. The 619 million estimate covers all causes of low back pain in 2020."],
       ["University student sedentary time (Castro et al., 2020)","Device-measured daily sedentary time among university students informing our 8–10 hour daily sitting use case."],
-      ["Office worker weekday sitting (Oliveira et al., 2026)","Self-reported weekday sitting among office workers informing our workplace routine context."],
+      ["Office worker weekday sitting (Oliveira et al., 2026)","Self-reported weekday sitting among office workers informing our workplace routine context (DOI: 10.1097/JOM.0000000000003741)."],
       ["Global ergonomic chair market · $12.4B (2026)","Grand View Research, Ergonomic Chair Market, 2023–2030. Its 2026 global category estimate is $12.4 billion (TAM). Our initial audience is a focused subset of this market."],
       ["Kneeling chairs and lumbar curvature","Bettany-Saltikov et al. (2008) and a radiographic pilot by Vaucher et al. (2015) compared lumbar curvature on kneeling and conventional chairs. Neither evaluated BalanceHeal or established long-term muscle training benefits."],
       ["Hardware datasheets & Conrad Challenge guidelines","Espressif ESP32-C3 (12-bit ADC), Interlink FSR 400 Series (Model 402 voltage dividers; FSR402B is our project label), and the Conrad Challenge 2026–2027 Student Guide (Health & Nutrition, p. 7; Website, p. 12; Judging, p. 13)."],
       ["Team exploratory study · 60 public items","Vital Balance reviewed 34 posts and 26 comments from Douyin and Xiaohongshu, August 15 to October 2, 2026. Topics could overlap. The downloadable summary contains counts only. Convenience sampling and platform bias limit generalization."]
     ],
-    medical:"BalanceHeal is a student wellness prototype. It does not diagnose, treat or prevent disease. The studio view and folding support detail are AI-assisted concept illustrations. The build photos show the physical prototype. Dynamic tests require supervision, a helmet and elbow pads.",
+    medical:"BalanceHeal is a student wellness prototype. It does not diagnose, treat or prevent disease. The studio view and folding support detail are AI-assisted concept illustrations. The build photos show the physical prototype. The prototype photo in our Innovation Image has an AI-retouched background; the physical chair is unaltered. Dynamic tests require supervision, a helmet and elbow pads.",
     privacy:"All readings stay in your browser; no upload, no account. Exported CSVs contain time-series sensor data only with no personal information. Public research results are aggregated without usernames or raw posts.",
-    back:"Back to top ↑", zoom:"Enlarge", close:"Close",
+    back:"Back to top ↑", zoom:"Enlarge", close:"Close", fullSize:"View at 100%", fit:"Fit to screen",
     alt:{
       "hero-studio":"Studio concept of the BalanceHeal kneeling chair in use",
       "real-prototype-full":"Full-size birch frame, wired pressure pads and 10-inch chassis",
@@ -200,7 +205,14 @@ const BALANCE = {
       "cad-exploded":"Exploded view of the chassis and supports",
       "cad-dfam-plate":"Desktop printer layout for the folding supports",
       "team-frame-build":"Assembling the birch chair frame",
-      "team-soldering":"Soldering the pressure sensor wiring"
+      "team-soldering":"Soldering the pressure sensor wiring",
+      "innovation-blueprint":"BalanceHeal prototype with pressure pads, folding feet and wheel marked. The bench test covered fit, work lock and live alerts. Seated balance trials are planned.",
+      "team-group":"Team Vital Balance standing with the full-size BalanceHeal prototype",
+      "member-ethan":"Ethan Wang testing electronics with a multimeter",
+      "member-siyuan":"Siyuan Zhou working on CAD and firmware at his laptop",
+      "member-zhanquan":"Zhanquan Wu, Validation Lead",
+      "member-bella":"Bella Pan, Web and Research",
+      "member-xinyi":"Xinyi Peng, Business and BOM"
     }
   },
   zh: {
@@ -208,18 +220,19 @@ const BALANCE = {
     nav:["概览","原理与结构","压感实测","安全与迭代","商业模式","团队"],
     skip:"跳至正文", menu:"导航菜单", lang:"语言切换", tryDemo:"体验压感控制台",
     event:"康莱德创新挑战赛 2026–2027 · 健康与营养 · TEAM VITAL BALANCE",
-    headline:"<span>坐着就能轻动核心的</span><span>动静双模<em>智能跪姿平衡椅。</em></span>",
-    pitch:"衡愈（BalanceHeal）将 120°–135° 桦木跪姿椅与 10 寸自平衡底盘合二为一：放下 6 点折叠脚蹬即刻稳固办公，每只脚蹬向上折起 68° 贴合底盘并在看护下切换动态微平衡，配合 25 Hz 四路压感实时纠正歪坐。",
-    demo:"体验四路压感演示", watch:"观看 4 分钟路演影片",
+    tested:"2026 年 12 月 6 日完成 1:1 原型台架实测", material:"衡愈 · 双模式智能跪姿平衡椅",
+    headline:"<span>一把桦木跪椅，</span><em>动静两种模式。</em>",
+    pitch:"四只折叠脚与双轮形成六点支撑，打字时座椅稳固。支撑脚上折 68° 后，可在看护下开展平衡试验。四片压感垫每秒检测 25 次，提醒你留意偏坐或离背。",
+    demo:"体验四路压感演示", watch:"查看 4 分钟路演分镜", downloadRefs:"下载完整参考文献 PDF ›",
     notice:"学生健康创新原型，非医疗器械。核心肌群激活效果尚待验证。",
-    proofBar:"2026 年 12 月 6 日完成 1:1 成人实机台架实测 · 四路 25 Hz 压感 · 9 件免胶折叠锁 · 120°–135° 髋角。",
+    proofBar:"1 名成人参与台架实测，验证了坐姿适配、六点锁定与实时提醒。",
     seeBuild:"查看 1:1 实机 ›",
     annotations:["跪姿髋角","四路压感采样","向上折叠角","自平衡底盘"],
-    heroGroup:"产品视图", hero:["概念渲染图","1:1 实机 · 12月6日"],
+    heroGroup:"产品视图", hero:["1:1 实机 · 12月6日","概念渲染图（CAD）","创新成果图"],
     summary:[
       ["给谁用","日坐 8–10 小时的上班族、工程师和学生，也面向企业员工健康项目与物理治疗工作室。"],
       ["解决什么问题","靠背托住身体，却很少让人主动活动。工位拉伸怕尴尬，忙起来也很难专门抽出时间锻炼。"],
-      ["我们做出了什么","1:1 成人桦木跪椅、10 寸平衡底盘、9 件免胶折叠锁和四路 FSR402B。ESP32-C3 台架联调显示 PASS。"]
+      ["我们做出了什么","全尺寸桦木跪椅装在 10 寸底盘上。我们在工坊装好了 9 件式折叠锁，实测了四片压感垫。"]
     ],
     why:"四大核心亮点",
     highlights:[
@@ -245,7 +258,7 @@ const BALANCE = {
     engineering:"原理与结构", design:["办公时六点支撑。","微动时双轮平衡。"],
     cadGroup:"底盘结构与实机对照",
     models:[
-      ["办公锁定 · 六点 CAD","386 × 374 mm","四只撑脚加双轮，六点接地","前后支撑脚锁定后限制摆动。为什么选动力底盘？只有电控倒立摆平台能实现办公态刚性锁止、按体重在固件中调参，并将倾角数据与四路压感同步记录。"],
+      ["办公锁定 · 六点 CAD","386 × 374 mm","四只撑脚加双轮，六点接地","办公锁定态下，动力底盘保持双轮零速，四只折叠支撑架稳车身防倾倒与晃动。为什么选动力底盘？四只折叠支撑负责办公态刚性锁定，动力底盘则用于按体重在固件中调节平衡辅助，并在计划中的定制无线 PCB 上同步记录倾角与四路压感数据。"],
       ["微动平衡 · 上折 68°","68°","只保留双轮接地","前脚蹬向上折起 68°、后撑脚反向向上折起 68° 贴合 10 寸底盘，在看护下开展短时微平衡练习。"],
       ["DFAM 爆炸图 · 9 件","19 → 9","减少打印零件","针对增材制造重构折叠锁，单件最大尺寸不超过 113.5 mm，桌面级打印机即可制作，卡扣装配免胶。"],
       ["1:1 实机装车","1:1","白色脚蹬装上成人底盘","实拍记录了白色 3D 打印脚蹬安装到全尺寸底盘后的状态。画面中的前脚蹬已放下。"]
@@ -257,6 +270,9 @@ const BALANCE = {
       ["为什么取消三个功能","加热、按摩和血氧模块都要在活动关节附近增加线束。删掉它们，团队能优先验证锁止机构和压感反馈的可靠性。"]
     ],
     cinema:"团队路演 · 4:00", film:"四分钟，看我们的实机。", preview:"4 分钟路演 · 分镜预览",
+    blueprintKicker:"创新成果图",
+    blueprintTitle:["一张总图，","看清锁定、压感与安全边界。"],
+    blueprintCaption:"打开总图，查看六点折叠锁、四片压感垫和实机台架验证的范围。选择 100% 可查看原图细节。",
     chapters:[
       ["久坐问题与产品亮相","长时间学习让我们常常一坐不动。把桦木跪姿椅接上自平衡底盘，就能在原来的工位上安排一次短暂的活动。"],
       ["双模结构与 25 Hz 压感","放下脚蹬，六点支撑底盘。收起脚蹬，进入平衡练习。台架上，我们检查椅背、座垫、左膝与右膝的四路信号。"],
@@ -313,7 +329,7 @@ const BALANCE = {
       ["坐姿分析 Plus 与企业合作","为个人与团队提供坐姿报告、核心练习课程与批量采购方案。","每月坐姿趋势","5–10 分钟微平衡指导课程","企业与理疗批量：$249/套起（20 套起订）"]
     ],
     unit:"/ 月", pricingLabels:["改装套件","主推整机","订阅服务"],
-    marginNote:"手工原型物料约 $165。按 1,000 台集成无线 PCB、批量锁件及基础护具包测算，单台 BOM 约 $120；对应 $299 售价物料差额 $179（59.9%），扣除约 $40 组装、运输与售后后贡献毛利约 $139（45–48%）。叠加首年约 $60,000 研发与模具认证固定投入（种子 $25,000 + 预购覆盖模具认证约 $35,000），盈亏平衡约 430 台整椅。所有定价均为美元目标价。",
+    marginNote:"手工原型物料约 $165。按 1,000 台集成无线 PCB、批量锁件及基础护具包测算，单台 BOM 约 $120；对应 $299 售价物料差额 $179（59.9%），扣除约 $40 组装、运输与售后后贡献毛利约 $139（45–48%）。叠加首年约 $60,000 研发与模具认证固定投入（种子 $25,000 + 预购覆盖模具认证约 $35,000），盈亏平衡约 430 台整椅。按 $249/套的企业批量起售价（20 套起订），同一 $120 物料与约 $40 履约成本下，每套贡献约 $89（36%）。所有定价均为美元目标价。",
     compare:"六类方案怎么选",
     comparisons:[
       ["方案类型","参考价","支撑方式","锁定 / 平衡","压感提醒"],
@@ -324,7 +340,7 @@ const BALANCE = {
       ["姿势提醒穿戴（如 Upright GO）","约 $80","上背粘贴提示","无 / 无","单点穿戴"],
       ["衡愈 BalanceHeal","$299 / 套件 $49","双膝、座垫与椅背","6 点锁定 / 上折 68°","四路 · 25 Hz"]
     ],
-    assumptions:"各品类及价格为团队对照示例。改装套件仅提供传感功能。TAM：全球人体工学椅市场 $124 亿（Grand View Research，2026）；SAM：约 $2.48 亿（按 2% 主动/跪姿智能细分估算）；第 3 年 SOM：约 $52 万（1,100 台整椅 + 3,000 套件 + 800 订阅用户）。",
+    assumptions:"各品类及价格为团队对照示例。改装套件仅提供传感功能。TAM：全球人体工学椅市场 $124 亿（Grand View Research，2026）；SAM：约 $2.48 亿（按 2% 主动/跪姿智能细分估算，属规划假设）；第 3 年 SOM：约 $52 万（1,100 台整椅 + 3,000 套件 + 800 订阅用户）。",
     next:"研发里程碑与融资计划",
     roadmap:[
       ["定制无线 PCB · Q1 2027","集成供电、BMS、限倾断电与传感电路，减少装配工序。"],
@@ -351,9 +367,9 @@ const BALANCE = {
       ["硬件数据手册与康莱德官方指南","乐鑫 ESP32-C3（12 位 ADC）、Interlink FSR 400 系列（402 型分压电路；FSR402B 为本项目标记），以及康莱德 2026–2027 学生指南（健康与营养第 7 页、网站第 12 页、评审标准第 13 页）。"],
       ["团队久坐探索性调研 · 60 条公开反馈","2026 年 8 月 15 日至 10 月 2 日，团队整理了抖音与小红书的 34 篇帖子和 26 条评论。单条内容可有多个标签。公开下载仅包含汇总数据，便利抽样与平台推荐都可能带来偏差。"]
     ],
-    medical:"衡愈为学生健康创新原型，不用于诊断、治疗或预防疾病。棚拍视图与脚蹬特写为 AI 辅助概念图，实机照片记录实际制作成果。动态测试须有人看护并佩戴安全帽和护肘。",
+    medical:"衡愈为学生健康创新原型，不用于诊断、治疗或预防疾病。棚拍视图与脚蹬特写为 AI 辅助概念图，实机照片记录实际制作成果。创新图中的实机主图仅用 AI 清理了杂乱背景，原型本体未经改动。动态测试须有人看护并佩戴安全帽和护肘。",
     privacy:"所有传感读数均在当前浏览器中处理，不上传、无需登录。导出的 CSV 仅含时间序列传感数据，不包含任何个人信息。公开调研结果已汇总脱敏，不含用户名或原始帖子。",
-    back:"回到顶部 ↑", zoom:"查看大图", close:"关闭",
+    back:"回到顶部 ↑", zoom:"查看大图", close:"关闭", fullSize:"查看原图 100%", fit:"适应屏幕",
     alt:{
       "hero-studio":"衡愈跪姿平衡椅使用场景棚拍概念图",
       "real-prototype-full":"全尺寸桦木椅架、压感布线和 10 寸平衡底盘实拍",
@@ -368,7 +384,14 @@ const BALANCE = {
       "cad-exploded":"底盘与折叠脚蹬的爆炸图",
       "cad-dfam-plate":"桌面打印机上的脚蹬排版",
       "team-frame-build":"三人协作安装桦木椅架",
-      "team-soldering":"协作焊接压感电路线束"
+      "team-soldering":"协作焊接压感电路线束",
+      "innovation-blueprint":"衡愈实机图标出了压感垫、折叠脚与车轮。台架测试验证了适配、锁定和实时提醒，坐姿平衡试验尚待进行。",
+      "team-group":"Team Vital Balance 五名成员与 1:1 衡愈实机合影",
+      "member-ethan":"王晨宇使用万用表测试电路",
+      "member-siyuan":"周思源在电脑上调试 CAD 与固件",
+      "member-zhanquan":"吴霑权，验证负责人",
+      "member-bella":"潘乐儿，网站与调研",
+      "member-xinyi":"彭欣怡，商业与物料"
     }
   }
 };

@@ -61,6 +61,7 @@
   function setHero(i) {
     hero=i;
     setView("#hero-view",photos.hero[i]);
+    $("#hero-view").classList.toggle("show-annotations",photos.hero[i]==="hero-studio");
     mark(".hero-switch",i);
   }
   function setModel(i) {
@@ -170,7 +171,19 @@
     if(changing) $(`[data-film="${index}"]`,dialog).focus({preventScroll:true});
   }
   function showPhoto(key) {
-    openViewer("image-modal",`<figure><img src="${path(key)}" alt="${t.alt[key]}"><figcaption id="viewer-title">${t.alt[key]}</figcaption></figure>`);
+    const image=`<img src="${path(key)}" alt="${t.alt[key]}">`;
+    const blueprint=key==="innovation-blueprint";
+    const view=blueprint?`<button class="scale-button" aria-controls="diagram-scroll">${t.fullSize}</button>
+      <div id="diagram-scroll" tabindex="0" role="region" aria-label="${t.blueprintKicker}">${image}</div>`:image;
+    openViewer("image-modal",`<figure>${view}<figcaption id="viewer-title">${t.alt[key]}</figcaption></figure>`);
+    if(blueprint) {
+      const scroll=$("#diagram-scroll"), toggle=$(".scale-button",dialog);
+      toggle.onclick=()=>{
+        const expanded=scroll.classList.toggle("full-size");
+        toggle.textContent=expanded?t.fit:t.fullSize;
+        scroll.scrollTo(0,0);
+      };
+    }
   }
   $(".close").onclick=()=>dialog.close();
   dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
@@ -216,6 +229,8 @@
     setModel(model);
     fill(".bento",list(t.bento,([head,copy],i)=>`<article><span>${twoDigits(i+1)}</span>${i===1?zoomImage("cad-dfam-plate"):""}
         <h3>${head}</h3><p>${copy}</p></article>`));
+    fill("#blueprint-title",split(t.blueprintTitle));
+    fill(".blueprint-stage",zoomImage("innovation-blueprint","blueprint-card"));
     label($(".poster"),t.watch);
     fill(".play-disc",icon("play"));
     fill("#film-chapters",chapterBar());
@@ -237,7 +252,10 @@
       ${list(values,(value,i)=>`<td data-label="${columns[i+1]}">${value}</td>`)}</tr>`)}</tbody>`);
     fill(".roadmap",sequence(t.roadmap));
     fill(".team-photos",list(photos.team,key=>zoomImage(key)));
-    fill(".members",list(t.members,([name,role,copy])=>`<li><h3>${name}</h3><b>${role}</b><p>${copy}</p></li>`));
+    fill(".members",list(t.members,([name,role,copy],i)=>{
+      const key=photos.members[i];
+      return `<li><button class="zoom member-photo" data-zoom="${key}" aria-label="${t.zoom} · ${t.alt[key]}"><img src="${path(key)}" alt="${t.alt[key]}" width="640" height="640" decoding="async"><span class="extend">${icon("plus")}</span></button><h3>${name}</h3><b>${role}</b><p>${copy}</p></li>`;
+    }));
     const open=$$("#sources details").map(d=>d.open);
     fill("#sources",list(t.refs,([head,copy],i)=>`<details id="ref-${i+1}" ${open[i]?"open":""}>
       <summary><span>${twoDigits(i+1)}</span>${head}</summary><p>${copy}</p><div class="source-links">
@@ -251,7 +269,7 @@
   const state={preset:0, selected:-1, paused:false, sound:false, samples:[], tick:0, status:"", reason:"", visible:false};
   let hardware=null, busy=false, audio=null, serialNote="", lastTone=-Infinity;
   const coords=[[206,62,134,44],[181,119,267,101],[77,143,33,97],[139,162,56,200]];
-  const inks=["#274a6c","#0071e3","#3d5261","#568ac1"];
+  const inks=["#4A331F","#B87A1E","#146C43","#C85A32"];
   const dashes=[[],[8,4],[4,3],[8,3,2,3]];
   const sessionStats={log:[],total:0,pass:0,alerts:0,symSum:0,symCount:0,lastStatus:""};
   function resetSession() {
@@ -335,7 +353,7 @@
     for(let i=0;i<4;i++) {
       const y=Math.round((i+.5)*lane)+.5;ctx.moveTo(0,y);ctx.lineTo(w,y);
     }
-    ctx.strokeStyle="#ebeef1";ctx.stroke();
+    ctx.strokeStyle="#E5DACA";ctx.stroke();
     if(!state.samples.length)return;
     const values=state.samples.at(-1);
     let max=0;
@@ -363,10 +381,10 @@
       if(i===0) {
         const threshY=Math.max(4,Math.min(lane-4,y(lab.backMin)));
         ctx.save();
-        ctx.strokeStyle="#c85a32";ctx.globalAlpha=.85;ctx.lineWidth=1.2;ctx.setLineDash([5,4]);
+        ctx.strokeStyle="#C85A32";ctx.globalAlpha=.85;ctx.lineWidth=1.2;ctx.setLineDash([5,4]);
         ctx.beginPath();ctx.moveTo(0,threshY);ctx.lineTo(w-4,threshY);ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle="#c85a32";ctx.font="500 10px Inter, sans-serif";
+        ctx.fillStyle="#C85A32";ctx.font="500 10px Inter, sans-serif";
         ctx.fillText(lab.backMin+" gf",6,threshY<14?threshY+11:threshY-4);
         ctx.restore();
       }
@@ -434,10 +452,10 @@
     const opts=t.presets.map((name,i)=>`${name}<small> (${lab.presets[i].status})</small>`);
     segments(".presets",opts,state.preset,t.labGroup);
     label(traces,t.chart); label($("#chair-map"),t.map);
-    fill(".channels",list(t.channels,(name,i)=>`<button data-pad="${i}" style="--ink:${inks[i]}"><span>CH${i+1} ${name}</span><b class="channel-value">—</b> gf</button>`));
+    fill(".channels",list(t.channels,(name,i)=>`<button data-pad="${i}" style="--trace:${inks[i]}"><span>CH${i+1} ${name}</span><b class="channel-value">—</b> gf</button>`));
     fill("#locations",list(coords,([x,y,tx,ty],i)=>`<g data-pad="${i}" tabindex="0" role="button" aria-label="CH${i+1} ${t.channels[i]}">
       <path d="M${x} ${y}L${tx} ${ty}" fill="none" stroke="currentColor" stroke-width="1.25"/>
-      <circle class="halo" cx="${x}" cy="${y}" r="12"/><circle cx="${x}" cy="${y}" r="6" stroke="#fff" stroke-width="2"/>
+      <circle class="halo" cx="${x}" cy="${y}" r="12"/><circle cx="${x}" cy="${y}" r="6" stroke="#FFFDFA" stroke-width="2"/>
       <circle cx="${x}" cy="${y}" r="23" fill="transparent"/>
       <rect x="${tx-22}" y="${ty-12}" width="44" height="24" rx="12"/>
       <text x="${tx}" y="${ty+4.4}" text-anchor="middle">CH${i+1}</text></g>`));

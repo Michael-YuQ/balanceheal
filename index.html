@@ -3,18 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#FAF7F2">
   <title>BalanceHeal — Active Kneeling Chair | Team Vital Balance</title>
   <meta name="description" content="An adult-size kneeling chair with folding supports, a self-balancing base and four pressure sensors. A Conrad Challenge project by Team Vital Balance.">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/img/hero-studio.jpg" as="image">
+  <link rel="preload" href="./assets/img/real-prototype-full.jpg" as="image">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./data.js"></script>
   <script defer src="./main.js"></script>
 </head>
 <body>
   <a href="#overview" class="skip" data-text="skip">Skip to content</a>
+  <div class="announcement">
+    <span data-text="event">CONRAD CHALLENGE 2026–2027 · HEALTH &amp; NUTRITION · TEAM VITAL BALANCE</span>
+    <span class="separator" aria-hidden="true">·</span>
+    <span data-text="tested">1:1 PROTOTYPE BENCH-TESTED DEC 6, 2026</span>
+  </div>
   <header class="site-header">
     <div class="nav-inner">
       <a class="brand" href="#overview">
@@ -38,21 +42,34 @@
   </header>
   <main>
     <section class="hero wrap" id="overview" aria-labelledby="headline">
-      <p class="eyebrow" data-text="event">CONRAD CHALLENGE 2026–2027 · HEALTH &amp; NUTRITION · TEAM VITAL BALANCE</p>
-      <h1 id="headline"><span>The Active Kneeling Chair</span> <span>That Gets Your Core Moving <em>While You Sit.</em></span></h1>
-      <p class="deck" data-text="pitch">BalanceHeal fuses a 120°–135° birch kneeling chair onto a 10-inch self-balancing chassis. Lock the 6-point 3D-printed legs for rock-solid typing, fold each support 68° upward flush against the chassis for supervised active micro-balance, and get real-time 25 Hz 4-channel posture alerts.</p>
-      <div class="hero-actions">
-        <a href="#sensor" class="button" data-text="demo">Explore Live Sensor Demo</a>
-        <button class="link film-link" data-film="0"><span data-text="watch">Watch 4-Min Pitch Film</span> <span class="chevron" aria-hidden="true">›</span></button>
+      <div class="hero-copy">
+        <p class="eyebrow" data-text="material">Birch frame · Dual-mode seating</p>
+        <h1 id="headline"><span>A kneeling chair</span> <em>built for balance.</em></h1>
+        <p class="deck" data-text="pitch">Four feet and two wheels steady the chair for typing. The feet fold up 68° for supervised balance trials. Four pads check posture 25 times a second.</p>
+        <div class="hero-actions">
+          <a href="#sensor" class="button" data-text="demo">Explore Live Sensor Demo</a>
+          <button class="link film-link" data-film="0"><span data-text="watch">View 4-Min Film Storyboard</span> <span class="chevron" aria-hidden="true">›</span></button>
+        </div>
+        <p class="caption" data-text="notice">Student wellness prototype. Core benefits remain unverified. This is not a medical device.</p>
+        <p class="proof-bar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/><path d="m8 12 2.8 2.8L16 9"/>
+          </svg>
+          <span data-text="proofBar">Bench-tested with one adult for fit, lock stability and live alerts.</span>
+          <a class="link" href="#build" data-text="seeBuild">See 1:1 build ›</a>
+        </p>
       </div>
-      <p class="caption" data-text="notice">Student prototype for everyday wellness. Core training is a design goal. This is not a medical device.</p>
-      <p class="proof-bar"><span data-text="proofBar"></span> <a class="link" href="#build" data-text="seeBuild"></a></p>
       <figure class="showcase">
-        <button class="hero-image zoom" id="hero-view" data-zoom="hero-studio">
-          <img id="hero-img" alt="Studio concept of the kneeling chair in use" fetchpriority="high" src="./assets/img/hero-studio.jpg" width="1344" height="756">
-          <svg class="leader-lines" aria-hidden="true" viewBox="0 0 1080 432" fill="none">
-            <path d="M267 133H416L553 222 M807 124H742L614 173 M267 301H389L507 375 M807 297H724L606 368"/>
-            <g><circle cx="553" cy="222" r="3.5"/><circle cx="614" cy="173" r="3.5"/><circle cx="507" cy="375" r="3.5"/><circle cx="606" cy="368" r="3.5"/></g>
+        <button class="hero-image zoom" id="hero-view" data-zoom="real-prototype-full">
+          <img id="hero-img" alt="Full-size birch frame, wired pressure pads and 10-inch chassis" fetchpriority="high" src="./assets/img/real-prototype-full.jpg" width="1600" height="900">
+          <span class="extend" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6"/>
+            </svg>
+          </span>
+          <svg class="leader-lines" aria-hidden="true" viewBox="0 0 960 600" fill="none">
+            <path d="M238 170H379L531 316 M714 170H650L581 257 M238 433H335L421 526 M714 433H678L568 535"/>
+            <g><circle cx="531" cy="316" r="3.5"/><circle cx="581" cy="257" r="3.5"/><circle cx="421" cy="526" r="3.5"/><circle cx="568" cy="535" r="3.5"/></g>
           </svg>
           <span class="annotation a1"><b>120°–135°</b><span></span></span>
           <span class="annotation a2"><b>25 Hz</b><span></span></span>
@@ -94,15 +111,21 @@
         <div class="cad-panel">
           <div class="cad-copy" aria-live="polite"></div>
           <button class="zoom cad-photo" data-zoom="cad-deployed">
-            <img src="./assets/img/cad-deployed.jpg" alt="" width="1600" height="1200">
+            <img src="./assets/img/cad-deployed.jpg" alt="CAD model of BalanceHeal in deployed six-point work-lock stance, 386 by 374 mm" width="1600" height="1200">
           </button>
         </div>
         <div class="bento" id="safety"></div>
+        <section id="blueprint" aria-labelledby="blueprint-title">
+          <p class="kicker" data-text="blueprintKicker"></p>
+          <h2 id="blueprint-title"></h2>
+          <div class="blueprint-stage"></div>
+          <p class="note blueprint-note" data-text="blueprintCaption"></p>
+        </section>
         <section id="film" aria-labelledby="cinema-title">
           <p class="kicker" data-text="cinema"></p>
           <h2 id="cinema-title" data-text="film"></h2>
           <button class="poster" data-film="0">
-            <img src="./assets/img/film-poster.jpg" width="1600" height="900" alt="">
+            <img src="./assets/img/film-poster.jpg" width="1600" height="900" alt="BalanceHeal 4-minute film poster: the 1:1 kneeling chair in the workshop">
             <span class="play-disc"></span>
           </button>
           <div class="chapters" id="film-chapters"></div>
@@ -137,28 +160,28 @@
             <div class="map">
               <svg viewBox="0 0 320 294" id="chair-map" role="group">
                 <defs>
-                  <linearGradient id="pad" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9ebee"/></linearGradient>
-                  <linearGradient id="frame" x2=".75" y2="1"><stop stop-color="#d7d9dc"/><stop offset="1" stop-color="#a8adb2"/></linearGradient>
+                  <linearGradient id="pad" x2=".25" y2="1"><stop stop-color="#FFFDFA"/><stop offset="1" stop-color="#E5DACA"/></linearGradient>
+                  <linearGradient id="frame" x2=".75" y2="1"><stop stop-color="#E2BD87"/><stop offset="1" stop-color="#966334"/></linearGradient>
                   <g id="wheel">
-                    <ellipse rx="16" ry="23" fill="#7c8087"/>
-                    <ellipse rx="13" ry="21" cx="7" fill="#34373d"/>
-                    <ellipse rx="8" ry="13" cx="8" fill="#c5c9cd"/>
-                    <ellipse rx="4" ry="7" cx="8" fill="#777d83"/>
+                    <ellipse rx="16" ry="23" fill="#7D674F"/>
+                    <ellipse rx="13" ry="21" cx="7" fill="#2B1E14"/>
+                    <ellipse rx="8" ry="13" cx="8" fill="#D6B98B"/>
+                    <ellipse rx="4" ry="7" cx="8" fill="#654625"/>
                   </g>
                 </defs>
                 <g stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M74 215 209 255M129 190 248 216" stroke="#edeff2" stroke-width="6"/>
+                  <path d="M74 215 209 255M129 190 248 216" stroke="#EFE6D9" stroke-width="6"/>
                   <use href="#wheel" x="101" y="212"/>
-                  <path d="m85 195 41-20 119 32-38 32-122-33Z" fill="#a9aeb4" stroke="#92979d"/>
-                  <path d="m85 195 41-22 119 33-40 24Z" fill="#eef0f2" stroke="#acb1b7"/>
-                  <path d="m125 202-26 17-1 12m70-17-24 22v11m78-24 37 12v7" stroke="#747a81" stroke-width="7" fill="none"/>
-                  <path d="m91 232 15 4m29 11 18 5m99-12 14 4" stroke="#34373d" stroke-width="6"/>
+                  <path d="m85 195 41-20 119 32-38 32-122-33Z" fill="#BFA587" stroke="#977B5B"/>
+                  <path d="m85 195 41-22 119 33-40 24Z" fill="#F9F4E9" stroke="#C5AD8F"/>
+                  <path d="m125 202-26 17-1 12m70-17-24 22v11m78-24 37 12v7" stroke="#876543" stroke-width="7" fill="none"/>
+                  <path d="m91 232 15 4m29 11 18 5m99-12 14 4" stroke="#2B1E14" stroke-width="6"/>
                   <use href="#wheel" x="213" y="236"/>
                   <g stroke="url(#frame)" stroke-width="11" fill="none">
                     <path d="M148 107 135 156Q130 179 114 184L78 195Q61 198 60 183L61 157M154 120 117 187 203 209 245 134"/>
                     <path d="M199 48 192 109M245 58 238 123M213 139 145 212Q133 224 127 214L124 180M118 191 180 207Q205 215 214 199L244 133"/>
                   </g>
-                  <g stroke="#92989e" stroke-width="1.4" fill="#c4c8cd">
+                  <g stroke="#AD9376" stroke-width="1.4" fill="#CFB89D">
                     <path d="m161 34 8-9 94 20-5 44-9 6-92-19Z"/>
                     <path d="m162 31 90 21q4 1 3 7l-4 32q-1 6-8 4l-83-21q-5-1-4-8l3-32Z" fill="url(#pad)"/>
                     <path d="m112 115 65-21 82 25-1 12q0 5-5 8l-53 19q-6 2-12 0l-70-22q-7-2-7-9Z"/>
@@ -223,6 +246,7 @@
         <ul class="members"></ul>
         <section id="references" aria-labelledby="references-title">
           <h3 id="references-title" data-text="references"></h3>
+          <p class="note"><a class="link" href="./references.pdf" target="_blank" rel="noreferrer" data-text="downloadRefs">Download References (PDF) ›</a></p>
           <div id="sources"></div>
         </section>
       </div>
