@@ -72,7 +72,7 @@ const BALANCE = {
     research:"We reviewed 34 posts and 26 comments on Douyin and Xiaohongshu from August to October 2026. People felt awkward exercising at work, doubted passive supports were worth the money and struggled to find time. Limits: n = 60 across two platforms (convenience sample); these are exploratory observations, not representative survey data.",
     workflow:"Three steps at the desk",
     steps:[
-      ["Work Lock Mode (Default)","Default for typing, reading or exams (~95% of desk time). Four locked supports plus two wheels make six floor contacts across 386 × 374 mm."],
+      ["Work Lock Mode (Default)","Intended for roughly 95% of desk time (typing, reading or exams). Four locked supports plus two wheels make six floor contacts across 386 × 374 mm."],
       ["Active Balance Break (Optional)","For an optional, supervised 5–10 minute break, put on a helmet and elbow pads, fold each support 68° upward flush against the chassis, and stop if unsteady."],
       ["25 Hz Posture Guard","A screen alert, tone or vibration flags uneven knee load or lost backrest contact. Recenter and check for green PASS."]
     ],
@@ -156,7 +156,7 @@ const BALANCE = {
       ["Solution","Price","Support","Lock / Balance","Pressure alerts"],
       ["Standard Office Chair","$150","Flat seat","No / No","No"],
       ["Premium Passive Ergonomic Chair","$800–$1,500","Adjustable lumbar","No / No","No"],
-      ["Static Kneeling Chair","$200","Seat and shins","No / No","No"],
+      ["Static Kneeling Chair","$100–$500","Seat and shins","No / No","No"],
       ["Active Sitting Stool (e.g., Swopper)","$450–$800","Spring / 3D rocker","No lock / Always moving","No"],
       ["Posture Wearable (e.g., Upright GO)","~$80","Adhesive upper-back tag","No / No","1-point wearable"],
       ["BalanceHeal","$299 / $49 Kit","Knees, seat and back","6-pt lock / 68° active","4 pads · 25 Hz"]
@@ -172,7 +172,7 @@ const BALANCE = {
     story:"Five high school makers", mission:"We often finish a study session without moving once. When desk workers told the same story online, we set out to build a chair that fits a balance break between two tasks. We keep the controls simple and show what we’ve tested.",
     advisor:"We are seeking a licensed physiotherapist and mechanical-safety advisor to review our onboarding limits prior to our 50-user pilot.",
     members:[
-      ["Ethan Wang","Team Lead","Led the pitch, assembled the chair and soldered the 10 kΩ dividers."],
+      ["Ethan Wang","Team Lead","Led the pitch, assembled the chair and soldered the 10 kΩ voltage-divider circuits."],
       ["Siyuan Zhou","Hardware & CAD","Designed the folding lock and integrated the 10-inch chassis."],
       ["Zhanquan Wu","Validation Lead","Debugged circuits and firmware and compared competing chairs."],
       ["Bella Pan","Web & Research","Studied customer needs and designed the website and demo interface."],
@@ -251,7 +251,7 @@ const BALANCE = {
     research:"我们整理了 2026 年 8–10 月抖音与小红书的 34 篇帖子和 26 条评论。工位锻炼尴尬、怀疑被动护具不值这个价、没时间专门运动，是反复出现的三种顾虑。局限：60 条跨双平台样本属便利抽样，仅为探索性观察，不代表整体人群统计。",
     workflow:"工位上的三个使用步骤",
     steps:[
-      ["稳固办公态（默认）","约 95% 的办公、阅读与考试时间默认使用锁定态。四只支撑脚加双轮构成 386 × 374 mm 六点稳定接地。"],
+      ["稳固办公态（默认）","设计面向约 95% 的办公、阅读与考试时间使用锁定态。四只支撑脚加双轮构成 386 × 374 mm 六点稳定接地。"],
       ["微动核心态（可选）","在有人看护时，戴好安全帽与护肘，每只支撑脚向上折起 68° 贴合底盘，安排 5–10 分钟微平衡练习。不稳即停。"],
       ["四路压感守护","25 Hz 压感检测到膝部偏载或离背，屏幕弹出提示，可选蜂鸣或振动。调整坐姿，查看状态是否回到绿色 PASS。"]
     ],
@@ -335,7 +335,7 @@ const BALANCE = {
       ["方案类型","参考价","支撑方式","锁定 / 平衡","压感提醒"],
       ["普通办公椅","$150","平面座垫","无 / 无","无"],
       ["高端被动工学椅","$800–$1,500","可调节腰托","无 / 无","无"],
-      ["静态跪姿椅","$200","座垫与膝垫","无 / 无","无"],
+      ["静态跪姿椅","$100–$500","座垫与膝垫","无 / 无","无"],
       ["主动坐姿凳（如 Swopper）","$450–$800","弹簧 / 3D 摇摆","无法锁定 / 持续晃动","无"],
       ["姿势提醒穿戴（如 Upright GO）","约 $80","上背粘贴提示","无 / 无","单点穿戴"],
       ["衡愈 BalanceHeal","$299 / 套件 $49","双膝、座垫与椅背","6 点锁定 / 上折 68°","四路 · 25 Hz"]
